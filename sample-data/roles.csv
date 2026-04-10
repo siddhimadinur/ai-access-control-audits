@@ -1,0 +1,21 @@
+Employee ID,Full Name,Email Address,Department,Job Title,Role Name,Role Level,Date Assigned
+EMP001,Sarah Chen,sarah.chen@acme.com,Finance,AP Clerk,Accounts Payable,Full,2024-01-15
+EMP001,Sarah Chen,sarah.chen@acme.com,Finance,AP Clerk,General Ledger,View,2024-01-15
+EMP002,Marcus Johnson,marcus.j@acme.com,Engineering,Software Engineer,Administrator,Full,2023-06-01
+EMP003,Lisa Park,lisa.park@acme.com,HR,HR Manager,Human Resources,Full,2023-03-10
+EMP003,Lisa Park,lisa.park@acme.com,HR,HR Manager,Payroll Manager,Full,2023-03-10
+EMP004,James Wilson,james.w@acme.com,Sales,Sales Rep,Accounts Payable Manager,Full,2024-02-20
+EMP005,Emily Rodriguez,emily.r@acme.com,Finance,CFO,Administrator,Full,2023-01-05
+EMP005,Emily Rodriguez,emily.r@acme.com,Finance,CFO,Financial Reports,Full,2023-01-05
+EMP005,Emily Rodriguez,emily.r@acme.com,Finance,CFO,General Ledger,Full,2023-01-05
+EMP006,David Kim,david.kim@acme.com,IT,Help Desk Analyst,Administrator,Full,2024-03-01
+EMP007,Rachel Thompson,rachel.t@acme.com,Marketing,Marketing Coordinator,Accounts Receivable,Full,2024-04-15
+EMP008,Tom Bradley,tom.b@acme.com,Finance,Accounts Receivable Clerk,Accounts Receivable,Full,2023-09-01
+EMP008,Tom Bradley,tom.b@acme.com,Finance,Accounts Receivable Clerk,Customer Center,View,2023-09-01
+EMP009,Nina Patel,nina.p@acme.com,Legal,Legal Counsel,Human Resources,Full,2024-05-10
+EMP010,Alex Turner,alex.t@acme.com,Engineering,Junior Developer,Purchase Order Manager,Full,2024-06-01
+EMP011,Karen White,karen.w@acme.com,Finance,Financial Analyst,Financial Reports,Full,2023-07-15
+EMP011,Karen White,karen.w@acme.com,Finance,Financial Analyst,Budget Manager,Full,2023-07-15
+EMP012,Robert Hayes,robert.h@acme.com,Operations,Operations Manager,Vendor Center,Full,2023-04-20
+EMP012,Robert Hayes,robert.h@acme.com,Operations,Operations Manager,Purchase Orders,Full,2023-04-20
+EMP013,Michelle Lee,michelle.l@acme.com,Intern,Summer Intern,Administrator,Full,2024-06-15

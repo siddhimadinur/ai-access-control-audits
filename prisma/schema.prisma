@@ -1,13 +1,154 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
+}
+
+model Import {
+  id          String   @id @default(cuid())
+  name        String
+  source      String   // CSV | AUDITBOARD
+  type        String   // ROLES | TICKETS | TERMINATIONS
+  rawFileName String?
+  status      String   @default("PENDING_MAPPING") // PENDING_MAPPING | MAPPED | ERROR
+  createdAt   DateTime @default(now())
+
+  rawRows        RawRow[]
+  columnMappings ColumnMapping[]
+  persons        Person[]
+  roleAssignments RoleAssignment[]
+  tickets        Ticket[]
+}
+
+model RawRow {
+  id       String @id @default(cuid())
+  importId String
+  data     String // JSON object of the entire row
+  rowIndex Int
+
+  import Import @relation(fields: [importId], references: [id], onDelete: Cascade)
+
+  @@index([importId])
+}
+
+model ColumnMapping {
+  id           String @id @default(cuid())
+  importId     String
+  sourceColumn String
+  targetField  String
+
+  import Import @relation(fields: [importId], references: [id], onDelete: Cascade)
+
+  @@index([importId])
+}
+
+model Person {
+  id              String    @id @default(cuid())
+  employeeId      String
+  name            String
+  email           String?
+  department      String?
+  jobTitle        String?
+  jobDescription  String?
+  terminationDate DateTime?
+  importId        String
+
+  import          Import           @relation(fields: [importId], references: [id])
+  roleAssignments RoleAssignment[]
+  findings        AuditFinding[]
+
+  // Tickets where this person is the requester, approver, or beneficiary
+  ticketsRequested  Ticket[] @relation("TicketRequester")
+  ticketsApproved   Ticket[] @relation("TicketApprover")
+  ticketsBenefitted Ticket[] @relation("TicketBeneficiary")
+
+  @@index([employeeId])
+  @@index([importId])
+}
+
+model RoleAssignment {
+  id           String    @id @default(cuid())
+  personId     String
+  roleName     String
+  roleLevel    String?
+  assignedDate DateTime?
+  removedDate  DateTime?
+  importId     String
+
+  person   Person         @relation(fields: [personId], references: [id], onDelete: Cascade)
+  import   Import         @relation(fields: [importId], references: [id])
+  findings AuditFinding[]
+
+  @@index([personId])
+  @@index([importId])
+}
+
+model Ticket {
+  id              String    @id @default(cuid())
+  ticketId        String
+  requesterId     String?
+  approverId      String?
+  beneficiaryId   String?
+  requestedRole   String?
+  requestedAccess String?
+  justification   String?
+  status          String?
+  createdDate     DateTime?
+  resolvedDate    DateTime?
+  importId        String
+
+  requester   Person? @relation("TicketRequester", fields: [requesterId], references: [id])
+  approver    Person? @relation("TicketApprover", fields: [approverId], references: [id])
+  beneficiary Person? @relation("TicketBeneficiary", fields: [beneficiaryId], references: [id])
+  import      Import  @relation(fields: [importId], references: [id])
+  findings    AuditFinding[]
+
+  @@index([importId])
+  @@index([requesterId])
+  @@index([approverId])
+  @@index([beneficiaryId])
+}
+
+model AuditRun {
+  id          String    @id @default(cuid())
+  status      String    @default("RUNNING") // RUNNING | COMPLETED | FAILED
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+
+  findings AuditFinding[]
+}
+
+model AuditFinding {
+  id               String   @id @default(cuid())
+  auditRunId       String
+  auditType        String   // ROLE_APPROPRIATENESS | TICKET_JUSTIFICATION | ACCESS_MATCHES_REQUEST | SEGREGATION_OF_DUTIES | TIMELY_OFFBOARDING
+  severity         String   // HIGH | MEDIUM | LOW | INFO
+  personId         String?
+  roleAssignmentId String?
+  ticketId         String?
+  summary          String
+  detail           String
+  status           String   @default("OPEN") // OPEN | ACKNOWLEDGED | RESOLVED | FALSE_POSITIVE
+  createdAt        DateTime @default(now())
+
+  auditRun       AuditRun        @relation(fields: [auditRunId], references: [id], onDelete: Cascade)
+  person         Person?         @relation(fields: [personId], references: [id])
+  roleAssignment RoleAssignment? @relation(fields: [roleAssignmentId], references: [id])
+  ticket         Ticket?         @relation(fields: [ticketId], references: [id])
+
+  @@index([auditRunId])
+  @@index([personId])
+  @@index([auditType])
+  @@index([severity])
+}
+
+model LlmCache {
+  id         String   @id @default(cuid())
+  promptHash String   @unique
+  response   String
+  tokens     Int?
+  createdAt  DateTime @default(now())
 }
